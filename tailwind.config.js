@@ -2,27 +2,23 @@
 module.exports = {
   content: [
     './src/app/**/*.{js,ts,jsx,tsx}',
-    './src/layouts/**/*.{js,ts,jsx,tsx}',
-    './src/pages/**/*.{js,ts,jsx,tsx}',
     './src/components/**/*.{js,ts,jsx,tsx}',
-    './src/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
     extend: {
       colors: {
-        darkBlue: '#0B0F2F',        // Fondo principal
-        cyPurple: '#A36CFF',        // Botones, títulos destacados
-        pureWhite: '#FFFFFF',       // Textos principales
-        lightGray: '#C2C2C2',       // Textos secundarios
-        navyBlack: '#121635',       // Fondo alterno, tarjetas
-        electricBlue: '#3C92FF',    // Hover, iluminación
-        neonPink: '#FF4FD8',        // Decorativos brillantes
-        neonCyan: '#43F7FF',        // Elementos 3D animados
-        neonYellow: '#FFD944',      // Iconos decorativos
+        studioBlack: '#050506',
+        studioCharcoal: '#0A0A0C',
+        studioSurface: '#111114',
+        studioElevated: '#17171B',
+        studioInk: '#F5F5F7',
+        studioAmber: '#F59E0B',
+        studioLive: '#FF3B30',
       },
-      backgroundImage: {
-              'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-            },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
     },
   },
   plugins: [],
