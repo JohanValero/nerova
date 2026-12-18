@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+.git
+.devcontainer
+AGENT_GUIDE.md
+*.log
+.DS_Store

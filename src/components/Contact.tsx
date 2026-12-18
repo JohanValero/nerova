@@ -3,23 +3,17 @@
 // Formulario de contacto (Formspree) con interés preseleccionable.
 
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 type Props = { preselectedInterest?: string };
-
-const INTERESTS = [
-  { value: "demo-b2b", label: "Demo para Equipo de Ventas / B2B" },
-  { value: "acceso-anticipado", label: "Acceso Anticipado Individual (Pro / Creadores)" },
-  { value: "enterprise-local", label: "Licenciamiento Enterprise / Despliegue Local" },
-  { value: "byok-cloud", label: "BYOK / Nube de Inferencia Especializada" },
-  { value: "alianzas", label: "Alianzas o Consultas Generales" },
-];
 
 const EMPTY = { name: "", email: "", company: "", phone: "", message: "", interest: "" };
 
 const inputClass =
-  "w-full rounded-lg border border-white/[0.12] bg-[#08080A] px-3 py-3 text-white placeholder:text-zinc-500 focus:border-white/40 focus:outline-none";
+  "w-full min-h-[46px] rounded-xl border border-white/[0.12] bg-[#08080A] px-3.5 py-3 text-white placeholder:text-zinc-500 focus:border-amber-400/60 focus:outline-none transition-colors";
 
 const Contact = ({ preselectedInterest }: Props) => {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState(EMPTY);
   const [isLoading, setIsLoading] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
@@ -53,13 +47,13 @@ const Contact = ({ preselectedInterest }: Props) => {
         body: JSON.stringify(formData),
       });
       if (response.ok) {
-        setStatus({ ok: true, text: "¡Gracias! Recibimos tu solicitud y te contactaremos pronto." });
+        setStatus({ ok: true, text: t.contact.statusOk });
         setFormData(EMPTY);
       } else {
-        setStatus({ ok: false, text: "No pudimos enviar el formulario. Inténtalo de nuevo." });
+        setStatus({ ok: false, text: t.contact.statusError });
       }
     } catch {
-      setStatus({ ok: false, text: "Error de red. Revisa tu conexión e inténtalo de nuevo." });
+      setStatus({ ok: false, text: t.contact.statusNetwork });
     }
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setStatus(null), 7000);
@@ -67,46 +61,65 @@ const Contact = ({ preselectedInterest }: Props) => {
   };
 
   return (
-    <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+    <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
       <div className="grid lg:grid-cols-5 gap-8 studio-card rounded-3xl p-6 sm:p-10">
         <div className="lg:col-span-2">
-          <p className="font-mono text-xs tracking-widest text-amber-400/90">09 / CONTACTO</p>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1]">Solicita una demo o acceso anticipado</h2>
-          <ul className="mt-6 space-y-4 text-sm text-zinc-300">
-            <li>Pilotos B2B para equipos de ventas, preventa y consultoría.</li>
-            <li>Demos en vivo de la cámara de estudio y el teleprompter con Voice-Follow.</li>
-            <li>Privacidad primero: opciones 100% locales y sin retención de audio.</li>
+          <p className="font-mono text-xs tracking-widest text-amber-400/90">{t.contact.eyebrow}</p>
+          <h2 className="mt-4 text-3xl sm:text-4xl font-semibold tracking-[-0.03em] leading-[1.1]">{t.contact.title}</h2>
+          <ul className="mt-6 space-y-4 text-sm text-zinc-300 leading-relaxed">
+            {t.contact.bullets.map((b) => (
+              <li key={b} className="flex items-start gap-2.5">
+                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-amber-400/80 shrink-0" aria-hidden="true" />
+                <span>{b}</span>
+              </li>
+            ))}
           </ul>
         </div>
 
         <form onSubmit={handleSubmit} className="lg:col-span-3 grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-1">
-            <label htmlFor="name" className="block mb-1 text-sm text-zinc-300">Nombre completo*</label>
+            <label htmlFor="name" className="block mb-1.5 text-sm text-zinc-300">
+              {t.contact.fields.name}
+            </label>
             <input id="name" type="text" name="name" required autoComplete="name" className={inputClass} value={formData.name} onChange={handleChange} />
           </div>
           <div className="sm:col-span-1">
-            <label htmlFor="email" className="block mb-1 text-sm text-zinc-300">Correo electrónico*</label>
+            <label htmlFor="email" className="block mb-1.5 text-sm text-zinc-300">
+              {t.contact.fields.email}
+            </label>
             <input id="email" type="email" name="email" required autoComplete="email" className={inputClass} value={formData.email} onChange={handleChange} />
           </div>
           <div className="sm:col-span-1">
-            <label htmlFor="company" className="block mb-1 text-sm text-zinc-300">Empresa / Rol</label>
+            <label htmlFor="company" className="block mb-1.5 text-sm text-zinc-300">
+              {t.contact.fields.company}
+            </label>
             <input id="company" type="text" name="company" autoComplete="organization" className={inputClass} value={formData.company} onChange={handleChange} />
           </div>
           <div className="sm:col-span-1">
-            <label htmlFor="phone" className="block mb-1 text-sm text-zinc-300">Teléfono / WhatsApp</label>
+            <label htmlFor="phone" className="block mb-1.5 text-sm text-zinc-300">
+              {t.contact.fields.phone}
+            </label>
             <input id="phone" type="tel" name="phone" autoComplete="tel" className={inputClass} value={formData.phone} onChange={handleChange} />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="interest" className="block mb-1 text-sm text-zinc-300">¿Qué te interesa?*</label>
+            <label htmlFor="interest" className="block mb-1.5 text-sm text-zinc-300">
+              {t.contact.fields.interest}
+            </label>
             <select id="interest" name="interest" required className={inputClass} value={formData.interest} onChange={handleChange}>
-              <option value="" disabled>Selecciona una opción</option>
-              {INTERESTS.map((o) => (
-                <option key={o.value} value={o.value}>{o.label}</option>
+              <option value="" disabled>
+                {t.contact.fields.interestPlaceholder}
+              </option>
+              {t.contact.interests.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
               ))}
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="message" className="block mb-1 text-sm text-zinc-300">Cuéntanos sobre tu caso de uso</label>
+            <label htmlFor="message" className="block mb-1.5 text-sm text-zinc-300">
+              {t.contact.fields.message}
+            </label>
             <textarea id="message" name="message" rows={5} className={inputClass} value={formData.message} onChange={handleChange} />
           </div>
 
@@ -114,12 +127,12 @@ const Contact = ({ preselectedInterest }: Props) => {
             <button
               type="submit"
               disabled={isLoading}
-              className="rounded-full bg-studioInk px-6 py-3 font-medium text-studioBlack hover:bg-white disabled:opacity-60 transition-colors"
+              className="min-h-[48px] rounded-full bg-studioInk px-6 py-3 font-medium text-studioBlack hover:bg-white disabled:opacity-60 transition-colors"
             >
-              {isLoading ? "Enviando..." : "Enviar solicitud"}
+              {isLoading ? t.contact.submitLoading : t.contact.submitIdle}
             </button>
             {status && (
-              <p role="status" className={`text-sm font-medium ${status.ok ? "text-studioInk" : "text-red-400"}`}>
+              <p role="status" className={`text-sm font-medium ${status.ok ? "text-amber-300" : "text-red-400"}`}>
                 {status.text}
               </p>
             )}

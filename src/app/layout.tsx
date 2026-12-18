@@ -5,6 +5,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import BackgroundFX from "@/components/BackgroundFX";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { LanguageProvider } from "@/i18n/LanguageContext";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -29,10 +30,12 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${inter.variable} ${mono.variable}`}>
       <body className="relative min-h-screen bg-studioBlack text-studioInk font-sans antialiased overflow-x-hidden">
-        <BackgroundFX />
-        <Header />
-        <main className="relative z-10">{children}</main>
-        <Footer />
+        <LanguageProvider>
+          <BackgroundFX />
+          <Header />
+          <main className="relative z-10">{children}</main>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

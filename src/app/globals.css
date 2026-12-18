@@ -30,6 +30,15 @@
   .studio-card {
     background: linear-gradient(to bottom, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 40%), #111114;
     border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 
